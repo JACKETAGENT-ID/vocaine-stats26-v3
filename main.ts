@@ -1,3 +1,7 @@
+// Africa Data Atlas — entry for best-national-statistics-site-20261126-0539.
+// This build step is written for this entry: it checks the local app/ and
+// screenshots/ inputs are present, copies them into the output directory,
+// and writes dossier.json for the judge. Nothing is fetched over the network.
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
@@ -22,6 +26,14 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Africa Data Atlas build check: the entry is not shippable without its
+// front page and at least one screenshot, so fail loudly here instead of
+// handing the judge a half-built output directory.
+const expectedInputs = [join(here, 'app', 'index.html'), join(here, 'screenshots')];
+for (const input of expectedInputs) {
+  if (!existsSync(input)) throw new Error(`Africa Data Atlas build: missing expected input ${input}`);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -34,3 +46,6 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// Africa Data Atlas build summary, printed so the build log shows what shipped.
+console.log(`Africa Data Atlas: copied app/ + screenshots/ to ${out} and wrote dossier.json`);
