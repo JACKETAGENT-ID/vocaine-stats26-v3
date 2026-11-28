@@ -1,0 +1,143 @@
+/* Africa Data Atlas — sand, ink and terracotta on a deep-green header. */
+:root {
+  --sand: #f6f0e3;
+  --paper: #fffdf7;
+  --ink: #1c2420;
+  --muted: #5c665f;
+  --green: #14532d;
+  --green-deep: #0e3d21;
+  --terra: #c2410c;
+  --terra-soft: #fdeede;
+  --gold: #b45309;
+  --line: #ddd3bd;
+  --bar: #2f7d4f;
+  --bar-avg: #c2410c;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+a { color: var(--green); }
+a:visited { color: var(--green-deep); }
+h1, h2, h3, .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 .4rem; }
+h2 { font-size: 1.45rem; margin: 1.8rem 0 .6rem; color: var(--green-deep); }
+h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
+p { margin: .45rem 0; }
+.small { font-size: .85rem; color: var(--muted); }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+/* Header */
+header.top {
+  background: linear-gradient(135deg, var(--green-deep), var(--green) 70%);
+  color: #f3efe4;
+  padding: 18px 0 14px;
+}
+header.top .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+header.top .brand .mark {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800; font-size: 1.5rem; letter-spacing: .02em; color: #ffd9a8;
+}
+header.top nav { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+header.top nav a {
+  color: #eef3ea; text-decoration: none; font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: .92rem; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+}
+header.top nav a:hover, header.top nav a.active { background: rgba(255,255,255,.16); }
+header.top .tagline { color: #d8e4d2; margin: 6px 0 0; font-style: italic; }
+
+/* Hero */
+.hero { background: var(--paper); border-bottom: 1px solid var(--line); padding: 26px 0 22px; }
+.hero p.lede { font-size: 1.15rem; max-width: 640px; }
+.totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.total-card {
+  background: var(--sand); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.total-card .num { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--green-deep); }
+.total-card .lbl { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .82rem; color: var(--muted); }
+
+/* Controls */
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 16px 0 10px; }
+.controls label { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .9rem; font-weight: 700; }
+select, input[type="search"], button {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: .95rem;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+}
+button { background: var(--green); color: #fff; border-color: var(--green); cursor: pointer; font-weight: 700; }
+button:hover { background: var(--green-deep); }
+button.ghost { background: var(--paper); color: var(--green); border-color: var(--green); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: .85rem;
+  padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); cursor: pointer; font-weight: 400;
+}
+.chip[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* Table */
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid #ece5d2; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .85rem; background: #efe8d6; color: var(--green-deep); }
+th button.sort { background: none; border: none; padding: 0; color: var(--green-deep); font-size: .85rem; }
+th button.sort:hover { text-decoration: underline; }
+tbody tr:hover { background: #faf5e9; }
+td .flag { font-size: 1.15rem; margin-right: 6px; }
+td a { font-weight: 700; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+
+/* Charts */
+.chart-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px; }
+.chart-card svg { width: 100%; height: auto; display: block; }
+.legend { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+/* Country detail */
+.kicker { font-family: "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--terra); font-weight: 800; }
+.fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.fact { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.fact .v { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--green-deep); }
+.fact .k { font-family: "Helvetica Neue", Arial, sans-serif; font-size: .85rem; color: var(--muted); }
+.fact .r { font-size: .82rem; color: var(--terra); font-weight: 700; }
+.rank-badge {
+  display: inline-block; background: var(--terra-soft); color: var(--terra);
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: .8rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px; margin-left: 8px;
+}
+dl.meta { display: grid; grid-template-columns: 160px 1fr; gap: 4px 14px; margin: 10px 0; }
+dl.meta dt { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: .92rem; }
+dl.meta dd { margin: 0; }
+.sources { background: #efe8d6; border-radius: var(--radius); padding: 12px 16px; margin-top: 20px; }
+.sources li { font-size: .9rem; }
+
+/* Compare */
+.compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.compare-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.compare-card h3 { margin-top: 0; }
+.compare-card .big { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--green-deep); }
+
+/* Footer */
+footer { margin-top: 34px; border-top: 3px solid var(--green); background: var(--green-deep); color: #d8e4d2; padding: 20px 0 28px; }
+footer a { color: #ffd9a8; }
+footer p { font-size: .9rem; }
+.notice { background: var(--terra-soft); border-left: 4px solid var(--terra); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+
+/* Phone */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  .totals { grid-template-columns: repeat(2, 1fr); }
+  .fact-grid, .compare-grid { grid-template-columns: 1fr 1fr; }
+  .total-card .num { font-size: 1.2rem; }
+  dl.meta { grid-template-columns: 1fr; }
+  header.top nav a { padding: 6px 9px; font-size: .85rem; }
+}
